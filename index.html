@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Побег от Сиреноголового</title>
@@ -56,33 +57,66 @@
 </style>
 <style>
   @keyframes glitchFlicker {
-    0%, 96%, 100% { opacity: 1; transform: translate(0,0); }
-    97% { opacity: 0.85; transform: translate(-2px, 1px); }
-    98% { opacity: 0.9; transform: translate(2px, -1px); }
+    0%, 96%, 100% { opacity: 1; }
+    97% { opacity: 0.85; }
+    98% { opacity: 0.9; }
   }
-  #m-ov { background: #070809 !important; padding: 0 !important; }
-  #m-bg-cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  #m-ov {
+    background: #070809 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #m-bg-cv {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
   #m-ov .pnl {
-    position: relative; z-index: 2; background: transparent !important; border: none !important;
-    box-shadow: none !important; max-width: 100% !important; width: 100% !important;
-    height: 100vh !important; overflow-y: auto !important; padding: 14px 12px 30px 26% !important;
+    position: fixed !important;
+    top: 0; right: 0; bottom: 0; left: 24% !important;
+    width: 76% !important;
+    max-width: 76% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    z-index: 2;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 12px 10px 40px 10px !important;
   }
+  #m-ov h1 { font-size: 16px !important; }
   #m-ov h1, #m-ov .fbox, #m-ov .ccard, #m-ov .pbtn, #m-ov .sbtn, #m-ov .sub {
-    background: linear-gradient(95deg, rgba(10,11,13,0.94) 0%, rgba(18,20,24,0.88) 85%, rgba(10,11,13,0.4) 100%) !important;
-    border: none !important; border-left: 3px solid #e4e4e7 !important; border-radius: 0 !important;
-    clip-path: polygon(0 2%, 98% 0, 100% 18%, 97% 45%, 100% 78%, 96% 100%, 1% 98%, 0 65%);
-    box-shadow: -6px 6px 18px rgba(0,0,0,0.85) !important; margin-bottom: 8px !important;
-    padding: 8px 12px !important; transform: rotate(-1.2deg);
+    background: linear-gradient(95deg, rgba(10,11,13,0.95) 0%, rgba(18,20,24,0.92) 90%, rgba(10,11,13,0.7) 100%) !important;
+    border: none !important;
+    border-left: 3px solid #e4e4e7 !important;
+    border-radius: 2px !important;
+    box-shadow: -4px 4px 14px rgba(0,0,0,0.85) !important;
+    margin-bottom: 8px !important;
+    padding: 8px 10px !important;
+  }
+  #m-ov .sbtn {
+    min-width: 0 !important;
+    padding: 8px 4px !important;
+    font-size: 11px !important;
+  }
+  #m-ov input, #m-ov select {
+    background: #090a0c !important;
+    border: 1px solid #3f3f46 !important;
+    color: #f4f4f5 !important;
   }
   #m-ov h1 { border-left: 4px solid #ef4444 !important; animation: glitchFlicker 5s infinite; }
   #m-ov h1 span:first-child { color: #f4f4f5 !important; font-family: Georgia, serif !important; text-shadow: 2px 2px 0 #000, 0 0 12px rgba(239,68,68,0.6) !important; }
-  #m-ov .pbtn { background: linear-gradient(95deg, rgba(153,27,27,0.95) 0%, rgba(69,10,10,0.9) 90%, transparent 100%) !important; border-left: 4px solid #fca5a5 !important; font-family: Georgia, serif !important; font-size: 16px !important; letter-spacing: 1.5px !important; }
-  #m-ov .ccard.sel { border-left: 4px solid #ef4444 !important; background: linear-gradient(95deg, rgba(69,10,10,0.92) 0%, rgba(20,12,14,0.9) 90%, transparent 100%) !important; }
+  #m-ov .pbtn { background: linear-gradient(95deg, rgba(153,27,27,0.95) 0%, rgba(69,10,10,0.9) 95%, transparent 100%) !important; border-left: 4px solid #fca5a5 !important; font-family: Georgia, serif !important; font-size: 15px !important; letter-spacing: 1px !important; }
+  #m-ov .ccard.sel { border-left: 4px solid #ef4444 !important; background: linear-gradient(95deg, rgba(69,10,10,0.94) 0%, rgba(20,12,14,0.92) 95%, transparent 100%) !important; }
   #m-ribbon {
-    position: fixed; top: -5%; bottom: -5%; left: 21%; width: 22px; background: #050506; z-index: 1; pointer-events: none;
-    transform: rotate(-3deg); box-shadow: 0 0 25px #000, 3px 0 0 rgba(228,228,231,0.25); display: flex; align-items: center; justify-content: center;
+    position: fixed; top: -5%; bottom: -5%; left: 19%; width: 20px; background: #050506; z-index: 1; pointer-events: none;
+    transform: rotate(-2deg); box-shadow: 0 0 25px #000, 3px 0 0 rgba(228,228,231,0.25); display: flex; align-items: center; justify-content: center;
   }
-  #m-ribbon span { writing-mode: vertical-rl; transform: rotate(180deg); color: #d4d4d8; font-family: Georgia, serif; font-weight: bold; font-size: 13px; letter-spacing: 4px; opacity: 0.85; }
+  #m-ribbon span { writing-mode: vertical-rl; transform: rotate(180deg); color: #d4d4d8; font-family: Georgia, serif; font-weight: bold; font-size: 12px; letter-spacing: 4px; opacity: 0.85; }
 </style>
 </head>
 <body>
