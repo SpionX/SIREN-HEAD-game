@@ -1,33 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <script>
-(()=>{
-  const URL='https://spionx.github.io/SIREN-HEAD-game/';
-  const KEY='siren_cached_html_v3';
-  const cached=localStorage.getItem(KEY);
-  const runCached=(html)=>{
-    window.addEventListener('DOMContentLoaded',()=>{
-      document.body.innerHTML='';
-      document.body.style.margin='0';
-      document.body.style.overflow='hidden';
-      const f=document.createElement('iframe');
-      f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;';
-      f.srcdoc=html;
-      document.body.appendChild(f);
-    });
-  };
-  if(cached)runCached(cached);
-  fetch(URL+'?t='+Date.now()).then(r=>r.ok?r.text():'').then(html=>{
-    if(html&&html.includes('SIREN')&&html!==cached){
-      localStorage.setItem(KEY,html);
-      if(!cached||confirm('🚀 Доступно обновление игры! Применить прямо сейчас?')){
-        location.reload();
-      }
-    }
-  }).catch(()=>{});
-})();
-</script>
 
 
 <meta charset="UTF-8">
@@ -871,10 +844,10 @@ requestAnimationFrame(loop);
       c2.fillText('СТАТУС: ОХОТА НАЧАЛАСЬ',12,42);
       c2.fillStyle='#f87171';
       c2.fillText('ДИСТАНЦИЯ ДО ЦЕЛИ: КРИТИЧЕСКАЯ',12,58);
+      }
     }
     requestAnimationFrame(drawBanner);
-  }
-  requestAnimationFrame(drawBanner);
+}
 })();
 </script>
 
