@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Побег от Сиреноголового</title>
@@ -56,6 +58,83 @@ canvas{display:block;width:100%;height:100%}
 table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
 th,td{text-align:left;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
 </style>
+<style>
+  @keyframes sirenPulse {
+    0%, 100% { text-shadow: 0 0 8px rgba(239,68,68,0.8), 0 0 20px rgba(153,27,27,0.6); }
+    50% { text-shadow: 0 0 16px rgba(248,113,113,1), 0 0 32px rgba(220,38,38,0.9); }
+  }
+  @keyframes scanline {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+  .ov {
+    background: radial-gradient(circle at 50% 15%, rgba(69,10,10,0.65), rgba(2,4,8,0.92)) !important;
+    backdrop-filter: blur(4px);
+  }
+  .pnl {
+    background: linear-gradient(180deg, rgba(18,12,14,0.94) 0%, rgba(9,9,11,0.97) 100%) !important;
+    border: 1px solid rgba(220,38,38,0.45) !important;
+    box-shadow: 0 0 35px rgba(153,27,27,0.35), inset 0 0 25px rgba(0,0,0,0.85) !important;
+    position: relative;
+  }
+  .pnl::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px);
+    animation: scanline 8s linear infinite;
+    z-index: 0;
+  }
+  #m-ov h1 span:first-child {
+    color: #fca5a5 !important;
+    letter-spacing: 0.5px;
+    animation: sirenPulse 2.4s infinite ease-in-out;
+  }
+  .coin {
+    background: rgba(120,53,15,0.35) !important;
+    border: 1px solid rgba(245,158,11,0.5) !important;
+    box-shadow: 0 0 12px rgba(245,158,11,0.25);
+  }
+  .fbox {
+    background: rgba(24,18,20,0.85) !important;
+    border: 1px solid rgba(127,29,29,0.45) !important;
+  }
+  .fbox label {
+    color: #fda4af !important;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    letter-spacing: 0.6px;
+  }
+  .fbox input, .fbox select {
+    background: #09090b !important;
+    border: 1px solid #3f3f46 !important;
+    color: #f8fafc !important;
+  }
+  .ccard {
+    background: linear-gradient(135deg, rgba(28,19,22,0.9), rgba(12,10,12,0.95)) !important;
+    border: 1px solid rgba(82,82,91,0.5) !important;
+    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .ccard.sel {
+    border: 1.5px solid #ef4444 !important;
+    background: linear-gradient(135deg, rgba(69,10,10,0.75), rgba(18,10,12,0.95)) !important;
+    box-shadow: 0 0 18px rgba(239,68,68,0.3) !important;
+  }
+  .pbtn {
+    background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%) !important;
+    border: 1px solid #f87171 !important;
+    box-shadow: 0 4px 20px rgba(220,38,38,0.5) !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .sbtn {
+    background: rgba(24,20,22,0.9) !important;
+    border: 1px solid rgba(153,27,27,0.5) !important;
+    color: #e4e4e7 !important;
+  }
+</style>
+
 </head>
 <body>
 <div id="pbg"><div id="pfill"></div></div>
@@ -144,7 +223,7 @@ th,td{text-align:left;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.
 </div>
 
 <script>
-const K='siren_etd_v1';
+var K='siren_etd_v1';
 const DEF={
   name:'Игрок',coins:0,bestDist:0,sel:'pestrun',selTod:'day',selWth:'clear',
   unl:['pestrun'],unlTod:['day'],unlWth:['clear'],
