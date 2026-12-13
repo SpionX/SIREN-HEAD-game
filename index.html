@@ -1,6 +1,33 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>
+(()=>{
+  const URL='https://spionx.github.io/SIREN-HEAD-game/';
+  const KEY='siren_cached_html_v5';
+  const cached=localStorage.getItem(KEY);
+  const runCached=(html)=>{
+    window.addEventListener('DOMContentLoaded',()=>{
+      document.body.innerHTML='';
+      document.body.style.margin='0';
+      document.body.style.overflow='hidden';
+      const f=document.createElement('iframe');
+      f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;';
+      f.srcdoc=html;
+      document.body.appendChild(f);
+    });
+  };
+  if(cached)runCached(cached);
+  fetch(URL+'?t='+Date.now()).then(r=>r.ok?r.text():'').then(html=>{
+    if(html&&html.includes('SIREN')&&html!==cached){
+      localStorage.setItem(KEY,html);
+      if(!cached||confirm('🚀 Доступно обновление игры! Применить прямо сейчас?')){
+        location.reload();
+      }
+    }
+  }).catch(()=>{});
+})();
+</script>
 
 
 <meta charset="UTF-8">
@@ -775,74 +802,193 @@ requestAnimationFrame(loop);
     background-size: 14px 14px;
     opacity: 0.75;
   }
+<style>
+  @keyframes glitchFlicker {
+    0%, 96%, 100% { opacity: 1; transform: translate(0,0); }
+    97% { opacity: 0.85; transform: translate(-2px, 1px); }
+    98% { opacity: 0.9; transform: translate(2px, -1px); }
+  }
+  #m-ov {
+    background: #070809 !important;
+    padding: 0 !important;
+  }
+  #m-bg-cv {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  #m-ov .pnl {
+    position: relative; z-index: 2;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    padding: 14px 12px 30px 26% !important;
+  }
+  #m-ov .pnl::before, #m-ov .pnl::after { display: none !important; }
+
+  /* Рваные чёрные ленты в стиле Dishonored для заголовка, полей и кнопок */
+  #m-ov h1, #m-ov .fbox, #m-ov .ccard, #m-ov .pbtn, #m-ov .sbtn, #m-ov .sub {
+    background: linear-gradient(95deg, rgba(10,11,13,0.94) 0%, rgba(18,20,24,0.88) 85%, rgba(10,11,13,0.4) 100%) !important;
+    border: none !important;
+    border-left: 3px solid #e4e4e7 !important;
+    border-radius: 0 !important;
+    clip-path: polygon(0 2%, 98% 0, 100% 18%, 97% 45%, 100% 78%, 96% 100%, 1% 98%, 0 65%);
+    box-shadow: -6px 6px 18px rgba(0,0,0,0.85) !important;
+    margin-bottom: 8px !important;
+    padding: 8px 12px !important;
+    transform: rotate(-1.2deg);
+  }
+  #m-ov h1 {
+    border-left: 4px solid #ef4444 !important;
+    animation: glitchFlicker 5s infinite;
+  }
+  #m-ov h1 span:first-child {
+    color: #f4f4f5 !important;
+    font-family: Georgia, serif !important;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 #000, 0 0 12px rgba(239,68,68,0.6) !important;
+  }
+  #m-ov .pbtn {
+    background: linear-gradient(95deg, rgba(153,27,27,0.95) 0%, rgba(69,10,10,0.9) 90%, transparent 100%) !important;
+    border-left: 4px solid #fca5a5 !important;
+    font-family: Georgia, serif !important;
+    font-size: 16px !important;
+    letter-spacing: 1.5px !important;
+  }
+  #m-ov .ccard.sel {
+    border-left: 4px solid #ef4444 !important;
+    background: linear-gradient(95deg, rgba(69,10,10,0.92) 0%, rgba(20,12,14,0.9) 90%, transparent 100%) !important;
+  }
+  #m-ov .sbtn:active, #m-ov .pbtn:active {
+    background: linear-gradient(95deg, rgba(226,232,240,0.9) 0%, rgba(148,163,184,0.6) 100%) !important;
+    color: #09090b !important;
+  }
+  /* Вертикальная чёрная лента-разделитель слева от меню */
+  #m-ribbon {
+    position: fixed; top: -5%; bottom: -5%; left: 21%; width: 22px;
+    background: #050506; z-index: 1; pointer-events: none;
+    transform: rotate(-3deg);
+    box-shadow: 0 0 25px #000, 3px 0 0 rgba(228,228,231,0.25);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #m-ribbon span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    color: #d4d4d8; font-family: Georgia, serif; font-weight: bold;
+    font-size: 13px; letter-spacing: 4px; opacity: 0.85;
+  }
 </style>
 <script>
 (()=>{
-  const pnl=document.querySelector('#m-ov .pnl');
-if(pnl){
-  pnl.classList.add('pnl-corners');
-  const topBar=document.createElement('div');
-  topBar.className='cctv-bar';
-  topBar.innerHTML='<span><span class="rec-dot">● REC</span> CAM-04 // ЛЕСНОЙ СЕКТОР</span><span>FREQ: 66.6 MHz</span>';
-  pnl.insertBefore(topBar,pnl.firstChild);
+  const mov=$('m-ov');
+  if(!mov)return;
 
-  const cv=document.createElement('canvas');
-  cv.id='m-banner';
-  const h1=pnl.querySelector('h1');
-  if(h1&&h1.nextSibling)pnl.insertBefore(cv,h1.nextSibling);
+  const bg=document.createElement('canvas');
+  bg.id='m-bg-cv';
+  mov.insertBefore(bg,mov.firstChild);
 
-  const c2=cv.getContext('2d');
-  const ash=Array.from({length:22},()=>({x:Math.random()*400,y:Math.random()*92,r:1+Math.random()*1.8,s:0.3+Math.random()*0.7}));
+  const rib=document.createElement('div');
+  rib.id='m-ribbon';
+  rib.innerHTML='<span>SIREN HEAD</span>';
+  mov.insertBefore(rib,mov.firstChild);
 
-  function drawBanner(t){
-    const mov=$('m-ov');
-    if(mov&&!mov.classList.contains('hid')){
-      const w=cv.width=cv.clientWidth||320,h=cv.height=92;
-      const g=c2.createLinearGradient(0,0,0,h);
-      g.addColorStop(0,'#140406');g.addColorStop(0.6,'#3b070c');g.addColorStop(1,'#090507');
+  const c2=bg.getContext('2d');
+  // Случайные царапины и кляксы в стиле гранж
+  const scratches=Array.from({length:35},()=>({
+    x:Math.random(),y:Math.random(),len:20+Math.random()*90,ang:(Math.random()-0.5)*0.8,a:0.1+Math.random()*0.35
+  }));
+
+  function drawHorrorBg(t){
+    if(!mov.classList.contains('hid')){
+      const w=bg.width=window.innerWidth,h=bg.height=window.innerHeight;
+      // Туманный серо-чёрный градиент леса
+      const g=c2.createRadialGradient(w*0.55,h*0.35,20,w*0.4,h*0.5,Math.max(w,h)*0.85);
+      g.addColorStop(0,'#52525b');
+      g.addColorStop(0.35,'#27272a');
+      g.addColorStop(0.75,'#0f1012');
+      g.addColorStop(1,'#030304');
       c2.fillStyle=g;c2.fillRect(0,0,w,h);
 
-      const mg=c2.createRadialGradient(w*0.75,26,4,w*0.75,26,48);
-      mg.addColorStop(0,'rgba(254,202,202,0.85)');mg.addColorStop(0.4,'rgba(220,38,38,0.35)');mg.addColorStop(1,'rgba(220,38,38,0)');
-      c2.fillStyle=mg;c2.beginPath();c2.arc(w*0.75,26,48,0,6.28);c2.fill();
-
-      c2.fillStyle='#0c0608';
-      for(let i=0;i<16;i++){
-        const tx=i*(w/14)-10,th=38+(i*19)%32;
-        c2.beginPath();c2.moveTo(tx,h);c2.lineTo(tx+14,h-th);c2.lineTo(tx+28,h);c2.fill();
+      // Силуэты дальних деревьев в тумане
+      c2.fillStyle='rgba(9,10,12,0.55)';
+      for(let i=0;i<14;i++){
+        const tx=(i/13)*w,tw=12+(i*7)%24;
+        c2.fillRect(tx,0,tw,h);
+        c2.beginPath();c2.moveTo(tx+tw/2,h*0.3);c2.lineTo(tx-35,h*0.1);c2.lineTo(tx-28,h*0.1);c2.fill();
       }
 
-      const sx=w*0.74,sway=Math.sin(t/600)*2;
-      c2.strokeStyle='#050203';c2.lineWidth=4;c2.lineCap='round';
-      c2.beginPath();c2.moveTo(sx+sway,h);c2.lineTo(sx+sway,26);c2.stroke();
-      c2.lineWidth=2.5;
-      c2.beginPath();c2.moveTo(sx+sway,42);c2.lineTo(sx-12+sway,68);c2.moveTo(sx+sway,42);c2.lineTo(sx+12+sway,68);c2.stroke();
+      // Крупный план Сиреноголового слева (на месте черепа из референса)
+      const sx=w*0.16,sy=h*0.44,sway=Math.sin(t/900)*3;
+      c2.save();
+      c2.translate(sx+sway,sy);
+      c2.rotate(-0.06);
 
-      c2.fillStyle='#050203';
-      c2.beginPath();c2.moveTo(sx+sway,28);c2.lineTo(sx-11+sway,22);c2.lineTo(sx-11+sway,33);c2.fill();
-      c2.beginPath();c2.moveTo(sx+sway,23);c2.lineTo(sx+11+sway,17);c2.lineTo(sx+11+sway,28);c2.fill();
-      const wave=(t/25)%28;
-      c2.strokeStyle=`rgba(239,68,68,${1-wave/28})`;c2.lineWidth=1.5;
-      c2.beginPath();c2.arc(sx-11+sway,27,4+wave,2.3,4.0);c2.stroke();
+      // Тень и ореол за монстром
+      const og=c2.createRadialGradient(0,-20,10,0,-20,170);
+      og.addColorStop(0,'rgba(0,0,0,0.95)');og.addColorStop(1,'rgba(0,0,0,0)');
+      c2.fillStyle=og;c2.beginPath();c2.arc(0,-20,170,0,6.28);c2.fill();
 
-      c2.fillStyle='rgba(252,165,165,0.65)';
-      for(const a of ash){
-        a.x-=a.s;a.y-=a.s*0.35;
-        if(a.x<0)a.x=w;if(a.y<0)a.y=h;
-        c2.beginPath();c2.arc(a.x,a.y,a.r,0,6.28);c2.fill();
+      // Жилистая шея-столб и ключицы
+      const ng=c2.createLinearGradient(-22,0,26,0);
+      ng.addColorStop(0,'#1c1917');ng.addColorStop(0.45,'#57534e');ng.addColorStop(1,'#09090b');
+      c2.fillStyle=ng;
+      c2.fillRect(-16,-130,32,h);
+      // Провода и ребра на столбе
+      c2.strokeStyle='#09090b';c2.lineWidth=4;
+      c2.beginPath();c2.moveTo(-16,-90);c2.quadraticCurveTo(25,-50,-14,10);c2.stroke();
+      c2.beginPath();c2.moveTo(16,-110);c2.quadraticCurveTo(-24,-60,15,20);c2.stroke();
+
+      // Нижний левый рупор (крупный план с металлической сеткой и зубами)
+      const drawHorn=(hx,hy,ang,sc)=>{
+        c2.save();c2.translate(hx,hy);c2.rotate(ang);c2.scale(sc,sc);
+        const hg=c2.createLinearGradient(0,-45,95,45);
+        hg.addColorStop(0,'#292524');hg.addColorStop(0.5,'#78716c');hg.addColorStop(1,'#1c1917');
+        c2.fillStyle=hg;
+        c2.beginPath();c2.moveTo(-10,-16);c2.lineTo(85,-52);c2.lineTo(85,52);c2.lineTo(-10,16);c2.closePath();c2.fill();
+        c2.strokeStyle='#09090b';c2.lineWidth=3;c2.stroke();
+
+        // Раструб сирены
+        c2.fillStyle='#09090b';
+        c2.beginPath();c2.ellipse(85,0,22,52,0,0,6.28);c2.fill();
+        c2.strokeStyle='#a8a29e';c2.lineWidth=2.5;c2.stroke();
+
+        // Внутренний динамик и зловещее свечение в глубине
+        const ig=c2.createRadialGradient(82,0,2,85,0,38);
+        ig.addColorStop(0,'#ef4444');ig.addColorStop(0.35,'#450a0a');ig.addColorStop(1,'#020202');
+        c2.fillStyle=ig;
+        c2.beginPath();c2.ellipse(84,0,16,42,0,0,6.28);c2.fill();
+
+        // Острые металлические зубцы по краю рупора
+        c2.fillStyle='#d6d3d1';
+        for(let z=-36;z<=36;z+=12){
+          c2.beginPath();c2.moveTo(86,z-4);c2.lineTo(97,z);c2.lineTo(86,z+4);c2.fill();
+        }
+        c2.restore();
+      };
+
+      drawHorn(8,-105,-0.25,1.05);
+      drawHorn(-8,-45,2.85,0.95);
+      c2.restore();
+
+      // Царапины и потёртости стекла/плёнки поверх сцены
+      for(const s of scratches){
+        c2.strokeStyle=`rgba(255,255,255,${s.a})`;
+        c2.lineWidth=1.2;
+        c2.beginPath();
+        c2.moveTo(s.x*w,s.y*h);
+        c2.lineTo(s.x*w+Math.cos(s.ang)*s.len,s.y*h+Math.sin(s.ang)*s.len);
+        c2.stroke();
       }
-
-      c2.fillStyle='#fca5a5';c2.font='bold 11px monospace';
-      c2.fillText('ОБЪЕКТ: SIREN-HEAD',12,26);
-      c2.fillStyle='#e4e4e7';c2.font='10px monospace';
-      c2.fillText('СТАТУС: ОХОТА НАЧАЛАСЬ',12,42);
-      c2.fillStyle='#f87171';
-      c2.fillText('ДИСТАНЦИЯ: КРИТИЧЕСКАЯ',12,58);
+      // Тёмная виньетка по краям
+      const vg=c2.createRadialGradient(w*0.5,h*0.5,w*0.2,w*0.5,h*0.5,Math.max(w,h)*0.75);
+      vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.85)');
+      c2.fillStyle=vg;c2.fillRect(0,0,w,h);
     }
-    requestAnimationFrame(drawBanner);
+    requestAnimationFrame(drawHorrorBg);
   }
-  requestAnimationFrame(drawBanner);
-}
+  requestAnimationFrame(drawHorrorBg);
 })();
 </script>
 
