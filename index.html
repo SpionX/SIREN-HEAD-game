@@ -779,9 +779,8 @@ requestAnimationFrame(loop);
 <script>
 (()=>{
   const pnl=document.querySelector('#m-ov .pnl');
-  if(!pnl)return;
+if(pnl){
   pnl.classList.add('pnl-corners');
-
   const topBar=document.createElement('div');
   topBar.className='cctv-bar';
   topBar.innerHTML='<span><span class="rec-dot">● REC</span> CAM-04 // ЛЕСНОЙ СЕКТОР</span><span>FREQ: 66.6 MHz</span>';
@@ -796,32 +795,29 @@ requestAnimationFrame(loop);
   const ash=Array.from({length:22},()=>({x:Math.random()*400,y:Math.random()*92,r:1+Math.random()*1.8,s:0.3+Math.random()*0.7}));
 
   function drawBanner(t){
-    const mov=$('m-ov');if(mov&&!mov.classList.contains('hid')){
-
+    const mov=$('m-ov');
+    if(mov&&!mov.classList.contains('hid')){
       const w=cv.width=cv.clientWidth||320,h=cv.height=92;
       const g=c2.createLinearGradient(0,0,0,h);
       g.addColorStop(0,'#140406');g.addColorStop(0.6,'#3b070c');g.addColorStop(1,'#090507');
       c2.fillStyle=g;c2.fillRect(0,0,w,h);
 
-      // Луна и тревожное свечение
       const mg=c2.createRadialGradient(w*0.75,26,4,w*0.75,26,48);
       mg.addColorStop(0,'rgba(254,202,202,0.85)');mg.addColorStop(0.4,'rgba(220,38,38,0.35)');mg.addColorStop(1,'rgba(220,38,38,0)');
       c2.fillStyle=mg;c2.beginPath();c2.arc(w*0.75,26,48,0,6.28);c2.fill();
 
-      // Силуэты ёлок на фоне
       c2.fillStyle='#0c0608';
       for(let i=0;i<16;i++){
         const tx=i*(w/14)-10,th=38+(i*19)%32;
         c2.beginPath();c2.moveTo(tx,h);c2.lineTo(tx+14,h-th);c2.lineTo(tx+28,h);c2.fill();
       }
 
-      // Силуэт Сиреноголового в центре справа
       const sx=w*0.74,sway=Math.sin(t/600)*2;
       c2.strokeStyle='#050203';c2.lineWidth=4;c2.lineCap='round';
       c2.beginPath();c2.moveTo(sx+sway,h);c2.lineTo(sx+sway,26);c2.stroke();
       c2.lineWidth=2.5;
       c2.beginPath();c2.moveTo(sx+sway,42);c2.lineTo(sx-12+sway,68);c2.moveTo(sx+sway,42);c2.lineTo(sx+12+sway,68);c2.stroke();
-      // Рупоры и звуковые волны
+
       c2.fillStyle='#050203';
       c2.beginPath();c2.moveTo(sx+sway,28);c2.lineTo(sx-11+sway,22);c2.lineTo(sx-11+sway,33);c2.fill();
       c2.beginPath();c2.moveTo(sx+sway,23);c2.lineTo(sx+11+sway,17);c2.lineTo(sx+11+sway,28);c2.fill();
@@ -829,7 +825,6 @@ requestAnimationFrame(loop);
       c2.strokeStyle=`rgba(239,68,68,${1-wave/28})`;c2.lineWidth=1.5;
       c2.beginPath();c2.arc(sx-11+sway,27,4+wave,2.3,4.0);c2.stroke();
 
-      // Летающий пепел и искры
       c2.fillStyle='rgba(252,165,165,0.65)';
       for(const a of ash){
         a.x-=a.s;a.y-=a.s*0.35;
@@ -837,18 +832,17 @@ requestAnimationFrame(loop);
         c2.beginPath();c2.arc(a.x,a.y,a.r,0,6.28);c2.fill();
       }
 
-      // Текст статуса слева на баннере
       c2.fillStyle='#fca5a5';c2.font='bold 11px monospace';
       c2.fillText('ОБЪЕКТ: SIREN-HEAD',12,26);
       c2.fillStyle='#e4e4e7';c2.font='10px monospace';
       c2.fillText('СТАТУС: ОХОТА НАЧАЛАСЬ',12,42);
       c2.fillStyle='#f87171';
-            c2.fillText('ДИСТАНЦИЯ ДО ЦЕЛИ: КРИТИЧЕСКАЯ',12,58);
-      }
+      c2.fillText('ДИСТАНЦИЯ: КРИТИЧЕСКАЯ',12,58);
     }
     requestAnimationFrame(drawBanner);
   }
   requestAnimationFrame(drawBanner);
+}
 })();
 </script>
 
