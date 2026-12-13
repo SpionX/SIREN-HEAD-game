@@ -56,6 +56,11 @@
   @media(max-width:520px){.row{grid-template-columns:1fr}.cbtn{width:46%;height:64px}.hbar{padding:6px 10px;gap:7px}.stwrap{width:76px}}
 </style>
 <style>
+ #m-ov, #m-ov .pnl, #m-ov button, #m-ov input, #m-ov select, #m-ov .ccard {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+  #m-ov .pnl { touch-action: pan-y !important; }
   @keyframes glitchFlicker {
     0%, 96%, 100% { opacity: 1; }
     97% { opacity: 0.85; }
