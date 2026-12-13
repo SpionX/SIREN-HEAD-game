@@ -1006,8 +1006,8 @@ else{p.s=Math.min(p.ms,p.s+M(17,M(c.reg,M(rb,dt))));stpt+=dt;if(stpt>0.38){stpt=
 if(p.s<p.ms/4){pant+=dt;if(pant>1.1){pant=0;sfx.pant()}}
 if(!p.g){ms+=p.jb/2.2;p.y+=M(p.vy,dt);p.vy+=M(1180,dt);if(p.y>=0){p.y=0;p.vy=0;p.g=1;sfx.land()}}
 p.at+=M(dt,ms/160);wx+=M(ms,dt);dst=wx/10;hx-=M(ms,dt);
-const mgap=W<H?195:390,sSpd=w2?d.ss*1.48:d.ss;sx+=M(sSpd-ms,dt);if(sx<px-mgap)sx=px-mgap;if(sx>=px-26)finG(false);
-for(const o of obs){const ox=px+o.x-wx;if(!o.hit&&Math.abs(ox-px)<(o.w/2.2+10)){if(-p.y<(o.tp==='ditch'?8:o.h-4)){o.hit=1;if(p.sh>0){p.sh=0;sfx.buff()}else{p.tr=0.65;p.s=Math.max(0,p.s-18);shk=7;sfx.trip()}}}}
+const mgap=w3?(W<H?145:260):(W<H?195:390),sSpd=w3?d.ss*(sv.mon3==='both'?2.15:2.02):(w2?d.ss*1.38:d.ss);sx+=M(sSpd-ms,dt);if(sx<px-mgap)sx=px-mgap;if(sx>=px-26)finG(false);
+for(const o of obs){const ox=px+o.x-wx;if(!o.hit&&Math.abs(ox-px)<(o.w/2.2+10)){if(-p.y<(o.tp==='ditch'?8:o.h-4)){o.hit=1;if(p.sh>0){p.sh=0;sfx.buff()}else{p.tr=w3?0.95:0.65;p.s=Math.max(0,p.s-(w3?35:18));if(w3)sx+=55;shk=w3?12:7;sfx.trip()}}}}
 for(const b of bfs){const bx=px+b.x-wx;if(!b.tk&&Math.abs(bx-px)<26&&-p.y<45){b.tk=1;p.s=Math.min(p.ms,p.s+M(p.ms,b.tp==='e'?0.5:0.3));sfx.buff()}}
 if(dst>=gDist()){dst=gDist();st='outro';ct=0;sfx.win()}
 }else if(st==='outro'){
